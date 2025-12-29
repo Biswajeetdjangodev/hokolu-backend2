@@ -1,0 +1,623 @@
+{
+	"info": {
+		"_postman_id": "0b40c8eb-b78f-45ae-b313-82940866371f",
+		"name": "suresh_app",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "20332838"
+	},
+	"item": [
+		{
+			"name": "Image work",
+			"item": [
+				{
+					"name": "upload image",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/home/raja/Pictures/Screenshot from 2022-10-21 20-34-15.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost:5000/file/upload",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"file",
+								"upload"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get image",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/file/1670730558973-any-name-Screenshot%20from%202022-10-21%2020-34-15.png",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"file",
+								"1670730558973-any-name-Screenshot%20from%202022-10-21%2020-34-15.png"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete image",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/file/1670730558973-any-name-Screenshot%20from%202022-10-21%2020-34-15.png",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"file",
+								"1670730558973-any-name-Screenshot%20from%202022-10-21%2020-34-15.png"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "profiles work",
+			"item": [
+				{
+					"name": "test service",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/profile/test",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"profile",
+								"test"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "add new profile",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYzOTU2NjliM2M4YWMzYzIwMDM2YzNkOCIsImlhdCI6MTY3MDczNTgyNn0.ix6SEzISigp1Maqqp1lwRCD7GGLpZRGmZhGuQM1QDNE",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"roleType\":\"escort\",\n    \"title\":\"dummyTitle\",\n    \"description\":\"description\",\n    \"contacts\":{\"whatsapp\":12343525},\n    \"services\":[\"a\",\"b\",\"c\"],\n    \"images\":[\"a\",\"b\",\"c\"],\n    \"general\":{\n        \"name\":\"name\",\n        \"profileType\":\"typeA\",\n        \"gender\":\"male\",\n        \"age\":12,\n        \"weight\":123,\n        \"height\":24,\n        \"bust-waist-hip\":\"23-45-66\",\n        \"ethincity\":\"sdfs\",\n        \"nationality\":\"indian\",\n        \"language\":\"english\",\n        \"state\":\"maharastra\",\n        \"city\":\"mumbai\",\n        \"locality\":\"churchgate\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/profile/addNewProfile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"profile",
+								"addNewProfile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "edit profile by admin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYzOTU2NjliM2M4YWMzYzIwMDM2YzNkOCIsImlhdCI6MTY3MDczNTgyNn0.ix6SEzISigp1Maqqp1lwRCD7GGLpZRGmZhGuQM1QDNE",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"profileId\":1,\n    \"roleType\":\"escort\",\n    \"title\":\"dummyTitle2\",\n    \"description\":\"description\",\n    \"contacts\":{\"whatsapp\":12343525},\n    \"services\":[\"a\",\"b\",\"c\"],\n    \"general\":{\n        \"name\":\"name\",\n        \"profileType\":\"typeA\",\n        \"gender\":\"male\",\n        \"age\":12,\n        \"weight\":123,\n        \"height\":24,\n        \"bust-waist-hip\":\"23-45-66\",\n        \"ethincity\":\"sdfs\",\n        \"nationality\":\"indian\",\n        \"language\":\"english\",\n        \"state\":\"maharastra\",\n        \"city\":\"mumbai\",\n        \"locality\":\"churchgate\"\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/profile/updateProfile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"profile",
+								"updateProfile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete profile",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYzOTU2NjliM2M4YWMzYzIwMDM2YzNkOCIsImlhdCI6MTY3MDczNTgyNn0.ix6SEzISigp1Maqqp1lwRCD7GGLpZRGmZhGuQM1QDNE",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"profileId\":1\n   \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/profile/deleteProfile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"profile",
+								"deleteProfile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get single profiles",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYzOTU2NjliM2M4YWMzYzIwMDM2YzNkOCIsImlhdCI6MTY3MDczNTgyNn0.ix6SEzISigp1Maqqp1lwRCD7GGLpZRGmZhGuQM1QDNE",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"profileId\":2\n   \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/profile/getSingleProfile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"profile",
+								"getSingleProfile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get all state available",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYzOTU2NjliM2M4YWMzYzIwMDM2YzNkOCIsImlhdCI6MTY3MDczNTgyNn0.ix6SEzISigp1Maqqp1lwRCD7GGLpZRGmZhGuQM1QDNE",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n   \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/profile/getState",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"profile",
+								"getState"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get state city",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYzOTU2NjliM2M4YWMzYzIwMDM2YzNkOCIsImlhdCI6MTY3MDczNTgyNn0.ix6SEzISigp1Maqqp1lwRCD7GGLpZRGmZhGuQM1QDNE",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n   \"state\":\"UP\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/profile/getStateCity",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"profile",
+								"getStateCity"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get near by",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYzOTU2NjliM2M4YWMzYzIwMDM2YzNkOCIsImlhdCI6MTY3MDczNTgyNn0.ix6SEzISigp1Maqqp1lwRCD7GGLpZRGmZhGuQM1QDNE",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n   \"state\":\"UP\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/profile/getNearByInState",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"profile",
+								"getNearByInState"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get city locality",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYzOTU2NjliM2M4YWMzYzIwMDM2YzNkOCIsImlhdCI6MTY3MDczNTgyNn0.ix6SEzISigp1Maqqp1lwRCD7GGLpZRGmZhGuQM1QDNE",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n   \"city\":\"mumbai\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/profile/getCityLocality",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"profile",
+								"getCityLocality"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get state wise count",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYzOTU2NjliM2M4YWMzYzIwMDM2YzNkOCIsImlhdCI6MTY3MDczNTgyNn0.ix6SEzISigp1Maqqp1lwRCD7GGLpZRGmZhGuQM1QDNE",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/profile/getStateCount",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"profile",
+								"getStateCount"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get profile by filter",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYzOTU2NjliM2M4YWMzYzIwMDM2YzNkOCIsImlhdCI6MTY3MDczNTgyNn0.ix6SEzISigp1Maqqp1lwRCD7GGLpZRGmZhGuQM1QDNE",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"roleType\":\"escort\",\n \"state\":\"maharastra\",\n     \"city\":\"mumbai\",\n     \"locality\":\"churchgate\",\n     \"gender\":\"male\"\n\n\n   \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/profile/filterProfiles",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"profile",
+								"filterProfiles"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "admin register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_email\":\"raja@yahoo.com\",\n    \"user_password\":\"raja123\",\n    \"first_name\":\"raja\",\n    \"last_name\":\"chauhan\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "admin login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_email\":\"raja@yahoo.com\",\n    \"user_password\":\"raja1234\"\n\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "test auth middleware",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYzOTU2NjliM2M4YWMzYzIwMDM2YzNkOCIsImlhdCI6MTY3MDczNTYwMX0.IZtfGm40rLCzHXtQEqGRkPrbRItROdTEMbZ7xrlOl1g",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/testAuth",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"testAuth"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "forgot password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYzOTU2NjliM2M4YWMzYzIwMDM2YzNkOCIsImlhdCI6MTY3MDczNTYwMX0.IZtfGm40rLCzHXtQEqGRkPrbRItROdTEMbZ7xrlOl1g",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_email\":\"raja@yahoo.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/forgotPassword",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"forgotPassword"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "verifyOTP",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjYzOTU2NjliM2M4YWMzYzIwMDM2YzNkOCIsImlhdCI6MTY3MDczNTYwMX0.IZtfGm40rLCzHXtQEqGRkPrbRItROdTEMbZ7xrlOl1g",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_email\":\"raja@yahoo.com\",\n    \"newPassword\":\"raja1234\",\n    \"otp\":\"2113\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/verifyOTP",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"verifyOTP"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
